@@ -17,16 +17,14 @@
       old = '<span class="old">' + MAS.formatEUR(p.old) + '</span>';
       badge = '<span class="badge-off">-' + Math.round(100 * (p.old - p.price) / p.old) + '%</span>';
     }
-    var stars = '';
-    if (p.rating) {
-      stars = '<div class="stars">' + '\u2605'.repeat(p.rating) +
-        (p.rcount ? ' <span class="n">(' + p.rcount + ')</span>' : '') + '</div>';
-    }
+    // No star-rating display: the catalogue ratings are not real customer
+    // reviews (Bob's urgent addendum, 2026-11-22). Stars return only when
+    // the shop has a real review system.
     return '<article class="card"><a class="thumb" href="/product/' + p.slug + '/">' +
       '<img src="' + MAS.escapeHtml(p.img) + '" alt="' + MAS.escapeHtml(p.name) + '" loading="lazy"></a>' +
       '<div class="body"><h3><a href="/product/' + p.slug + '/">' + MAS.escapeHtml(p.name) + '</a></h3>' +
       (p.sub ? '<div class="cat">' + MAS.escapeHtml(p.sub) + '</div>' : '') +
-      stars + '<div class="price">' + price + old + badge + '</div></div></article>';
+      '<div class="price">' + price + old + badge + '</div></div></article>';
   }
 
   function filtered() {
@@ -45,7 +43,6 @@
     if (sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
     else if (sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
     else if (sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
-    else if (sort === 'rating') list.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
     return list;
   }
 
