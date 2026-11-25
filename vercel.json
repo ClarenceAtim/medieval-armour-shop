@@ -319,6 +319,96 @@
       "source": "/shop/order-confirmation/",
       "destination": "/order-confirmation/",
       "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-three-points-shield-951",
+      "destination": "/product/medieval-with-three-points-shield-950",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-three-points-shield-951/",
+      "destination": "/product/medieval-with-three-points-shield-950/",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-shield-952",
+      "destination": "/product/medieval-with-three-points-shield-950",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-shield-952/",
+      "destination": "/product/medieval-with-three-points-shield-950/",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-three-points-shield-953",
+      "destination": "/product/medieval-with-three-points-shield-950",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-three-points-shield-953/",
+      "destination": "/product/medieval-with-three-points-shield-950/",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-three-points-shield-954",
+      "destination": "/product/medieval-with-three-points-shield-950",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-three-points-shield-954/",
+      "destination": "/product/medieval-with-three-points-shield-950/",
+      "permanent": true
+    },
+    {
+      "source": "/product/nyfrom-059-troll-492",
+      "destination": "/product/authentic-norwegian-nyform-059-troll-1639",
+      "permanent": true
+    },
+    {
+      "source": "/product/nyfrom-059-troll-492/",
+      "destination": "/product/authentic-norwegian-nyform-059-troll-1639/",
+      "permanent": true
+    },
+    {
+      "source": "/product/templar-combat-two-handed-sword-sk-a-3147",
+      "destination": "/product/combat-two-handed-sk-a-sword-3089",
+      "permanent": true
+    },
+    {
+      "source": "/product/templar-combat-two-handed-sword-sk-a-3147/",
+      "destination": "/product/combat-two-handed-sk-a-sword-3089/",
+      "permanent": true
+    },
+    {
+      "source": "/product/templar-armour-2443",
+      "destination": "/product/templar-armour-2442",
+      "permanent": true
+    },
+    {
+      "source": "/product/templar-armour-2443/",
+      "destination": "/product/templar-armour-2442/",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-knee-cop-cuisses-3235",
+      "destination": "/product/with-knee-cop-cuisses-1421",
+      "permanent": true
+    },
+    {
+      "source": "/product/medieval-with-knee-cop-cuisses-3235/",
+      "destination": "/product/with-knee-cop-cuisses-1421/",
+      "permanent": true
+    },
+    {
+      "source": "/product/spangenhelm-cervelliere-facial-helmet-3177",
+      "destination": "/product/spangenhelm-cervelliere-facial-helmet-1388",
+      "permanent": true
+    },
+    {
+      "source": "/product/spangenhelm-cervelliere-facial-helmet-3177/",
+      "destination": "/product/spangenhelm-cervelliere-facial-helmet-1388/",
+      "permanent": true
     }
   ],
   "rewrites": [
