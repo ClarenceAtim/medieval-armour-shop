@@ -437,3 +437,10 @@ footer a:hover { color: var(--gold-light); }
   max-width: 92vw;
   text-align: center;
 }
+
+.needgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.need{display:block;border:1px solid #d8cfc0;border-radius:10px;padding:1rem;text-decoration:none;color:inherit;background:#fffaf2}
+.need strong{display:block;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.chip{border:1px solid #cbbfa8;border-radius:999px;padding:.35rem .7rem;text-decoration:none;color:inherit;background:#fffaf2;font-size:.92rem}
+.guide{border-left:4px solid #8a6d3b;background:#fffaf2;padding:.8rem 1rem;margin:1rem 0}
