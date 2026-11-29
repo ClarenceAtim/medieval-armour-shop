@@ -1,7 +1,7 @@
 /* Cart page, checkout form and order confirmation.
    Orders are order REQUESTS: no payment is taken on this site. When the
    customer places an order, it is emailed to the shop
-   (shopmedievalarmour@gmail.com) via FormSubmit and also saved in the
+   (sales@medievalarmour.shop) via FormSubmit and also saved in the
    customer's own browser (localStorage) so the confirmation page can
    show it. The shop confirms the order and payment details by email. */
 (function () {
@@ -146,7 +146,7 @@
     var itemsText = cart.map(function (it) {
       return it.name + ' \u00d7 ' + it.qty + ' \u2014 ' + MAS.formatEUR(it.price * it.qty);
     }).join('\n');
-    fetch('https://formsubmit.co/ajax/shopmedievalarmour@gmail.com', {
+    fetch('https://formsubmit.co/ajax/sales@medievalarmour.shop', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
@@ -166,12 +166,35 @@
         _captcha: 'false'
       })
     }).then(function (res) { return res.json(); }).then(function (data) {
+      if (data && data.success === 'true') return data;
+      /* Fallback inbox while the sales@ FormSubmit form is being activated */
+      return fetch('https://formsubmit.co/ajax/shopmedievalarmour@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Order number': order.number,
+          'Customer name': order.customer.name,
+          'Customer email': order.customer.email,
+          email: order.customer.email,
+          'Delivery address': order.customer.address + ', ' + order.customer.city + ' ' +
+            order.customer.postcode + ', ' + order.customer.country,
+          'Order notes': order.customer.notes || '(none)',
+          'Items': itemsText,
+          'Order total': MAS.formatEUR(order.total),
+          'Payment method': order.payment,
+          _replyto: order.customer.email,
+          _subject: 'New order ' + order.number + ' \u2014 Medieval Armour Shop',
+          _template: 'table',
+          _captcha: 'false'
+        })
+      }).then(function (res) { return res.json(); });
+    }).then(function (data) {
       if (!data || data.success !== 'true') throw new Error('order email failed');
       MAS.saveCart([]);
       location.href = '/order-confirmation/?order=' + encodeURIComponent(order.number);
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = 'Place order request'; }
-      MAS.toast('Something went wrong sending your order \u2014 please try again, or email the shop directly at shopmedievalarmour@gmail.com.');
+      MAS.toast('Something went wrong sending your order \u2014 please try again, or email the shop directly at sales@medievalarmour.shop.');
     });
   }
 
